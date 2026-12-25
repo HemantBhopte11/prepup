@@ -54,6 +54,15 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     ],
   },
   {
+    heading: "Student Portal",
+    links: [
+      { label: "Student Dashboard", href: "/dashboard" },
+      { label: "My Bookmarks", href: "/dashboard/bookmarks" },
+      { label: "My Notes", href: "/dashboard/notes" },
+      { label: "Global Search", href: "/search" },
+    ],
+  },
+  {
     heading: "PrepUp Standards",
     links: [
       { label: "Sample Q&A + PDF Export", href: "/questions/q-cs303-avl-rotations" },
