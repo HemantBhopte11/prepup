@@ -14,7 +14,7 @@ export function AnnouncementBar() {
   }
 
   return (
-    <div className="relative border-b border-white/10 bg-[#111B35] text-white">
+    <div className="relative border-b border-white/10 bg-[#111B35] text-white print:hidden">
       <Container className="flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5 text-center sm:text-left">
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#4F46E5] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white">
