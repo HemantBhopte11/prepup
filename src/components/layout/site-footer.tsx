@@ -17,7 +17,7 @@ export function SiteFooter() {
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand Summary */}
-          <div className="space-y-5 lg:col-span-4">
+          <div className="space-y-5 lg:col-span-3">
             <PrepUpLogo variant="dark" showTagline size="lg" />
             <p className="max-w-sm text-sm leading-relaxed text-slate-300/90">
               {BRAND_IDENTITY.description}
@@ -29,7 +29,7 @@ export function SiteFooter() {
           </div>
 
           {/* Link Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} className="space-y-3.5">
                 <h3 className="font-display text-xs font-semibold uppercase tracking-wider text-white">
