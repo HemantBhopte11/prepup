@@ -63,11 +63,11 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     ],
   },
   {
-    heading: "PrepUp Standards",
+    heading: "PrepUp Workspace",
     links: [
+      { label: "Admin Console", href: "/admin" },
       { label: "Sample Q&A + PDF Export", href: "/questions/q-cs303-avl-rotations" },
       { label: "Design System (Phase 1)", href: "/design-system" },
-      { label: "Frequency Methodology", href: "/#frequency-preview" },
       { label: "FAQ", href: "/#faq" },
     ],
   },
