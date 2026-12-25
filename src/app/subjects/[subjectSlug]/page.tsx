@@ -15,6 +15,7 @@ import {
 } from "@/components/academic/chapter-frequency-chart";
 import { QuestionCard } from "@/components/academic/question-card";
 import { SiteShell } from "@/components/layout/site-shell";
+import { SubjectVisitTracker } from "@/components/student/activity-tracker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -94,6 +95,7 @@ export default async function SubjectDashboardPage({
 
   return (
     <SiteShell>
+      <SubjectVisitTracker subjectSlug={subject.slug} />
       {/* Subject Header */}
       <section className="border-b border-[#E2E8F0] bg-white py-10 sm:py-14">
         <Container className="space-y-6">
