@@ -23,17 +23,10 @@ import {
 import { Container } from "@/components/ui/container";
 import { Input } from "@/components/ui/input";
 import { SectionHeader } from "@/components/ui/section-header";
-import type { MasterQuestionPreview, UniversitySummary } from "@/types/academic";
+import { UNIVERSITIES } from "@/data/catalog";
+import type { MasterQuestionPreview } from "@/types/academic";
 
-const SAMPLE_UNIVERSITY: UniversitySummary = {
-  id: "rgpv",
-  shortName: "RGPV",
-  fullName: "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
-  location: "Bhopal, Madhya Pradesh",
-  branchesCount: 8,
-  papersIndexed: 140,
-  status: "Active",
-};
+const SAMPLE_UNIVERSITY = UNIVERSITIES[0];
 
 const SAMPLE_QUESTION: MasterQuestionPreview = {
   id: "q-cs303-avl",
