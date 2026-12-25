@@ -10,56 +10,56 @@ export interface FooterColumn {
 }
 
 export const ANNOUNCEMENT_CONFIG = {
-  badge: "Phase 1",
+  badge: "RGPV Live",
   message:
-    "PrepUp Design System & Foundation is live — RGPV Computer Science Engineering PYQs coming in Phase 2.",
-  ctaLabel: "View Roadmap",
-  ctaHref: "#architecture",
+    "RGPV Computer Science Semester 3–5 question banks, diagrams, and 2020–2024 PYQ archive are now live.",
+  ctaLabel: "Explore RGPV",
+  ctaHref: "/universities/rgpv",
 } as const;
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
-  { label: "Design System", href: "#tokens" },
-  { label: "Components", href: "#components" },
-  { label: "Universities", href: "#universities", badge: "Phase 2" },
-  { label: "PYQ Archive", href: "#pyq-preview", badge: "Phase 2" },
-  { label: "Architecture", href: "#architecture" },
+  { label: "Universities", href: "/universities" },
+  { label: "Academic Explorer", href: "/explore" },
+  { label: "Subjects", href: "/subjects/cs-303-data-structures" },
+  { label: "PYQ Archive", href: "/papers" },
+  { label: "Design System", href: "/design-system" },
 ] as const;
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Platform",
     links: [
-      { label: "Explore Universities", href: "#universities" },
-      { label: "Academic Browser", href: "#components" },
-      { label: "Previous-Year Papers", href: "#pyq-preview" },
-      { label: "Frequency Insights", href: "#pyq-preview" },
+      { label: "Homepage", href: "/" },
+      { label: "Explore Universities", href: "/universities" },
+      { label: "Academic Explorer", href: "/explore" },
+      { label: "Previous-Year Papers", href: "/papers" },
     ],
   },
   {
     heading: "Universities",
     links: [
-      { label: "RGPV Bhopal", href: "#universities" },
-      { label: "Computer Science (CSE)", href: "#universities" },
-      { label: "Semester 3 — Data Structures", href: "#pyq-preview" },
-      { label: "Request a University", href: "#architecture" },
+      { label: "RGPV Bhopal", href: "/universities/rgpv" },
+      { label: "DAVV Indore (Expanding)", href: "/universities/davv" },
+      { label: "AKTU Lucknow (Expanding)", href: "/universities/aktu" },
+      { label: "VTU Belagavi (Expanding)", href: "/universities/vtu" },
     ],
   },
   {
-    heading: "PrepUp Workspace",
+    heading: "Featured Subjects",
     links: [
-      { label: "Brand & Design Tokens", href: "#tokens" },
-      { label: "Component Library", href: "#components" },
-      { label: "Student Portal (Phase 3)", href: "#architecture" },
-      { label: "Admin Console (Phase 4)", href: "#architecture" },
+      { label: "CS-303 · Data Structures", href: "/subjects/cs-303-data-structures" },
+      { label: "CS-302 · Discrete Structure", href: "/subjects/cs-302-discrete-structure" },
+      { label: "CS-402 · Algorithms (ADA)", href: "/subjects/cs-402-analysis-design-of-algorithms" },
+      { label: "CS-502 · DBMS", href: "/subjects/cs-502-database-management-systems" },
     ],
   },
   {
-    heading: "Trust & Standards",
+    heading: "PrepUp Standards",
     links: [
-      { label: "Historical Frequency Policy", href: "#pyq-preview" },
-      { label: "Editorial Verification", href: "#components" },
-      { label: "Privacy Policy", href: "#architecture" },
-      { label: "Terms of Use", href: "#architecture" },
+      { label: "Sample Q&A + PDF Export", href: "/questions/q-cs303-avl-rotations" },
+      { label: "Design System (Phase 1)", href: "/design-system" },
+      { label: "Frequency Methodology", href: "/#frequency-preview" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
 ] as const;
