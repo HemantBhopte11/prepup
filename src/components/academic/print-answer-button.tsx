@@ -2,14 +2,26 @@
 
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { recordDownloadedAnswer } from "@/lib/student-store";
 
-export function PrintAnswerButton() {
+interface PrintAnswerButtonProps {
+  questionId?: string;
+}
+
+export function PrintAnswerButton({ questionId }: PrintAnswerButtonProps) {
+  function handlePrint() {
+    if (questionId) {
+      recordDownloadedAnswer(questionId);
+    }
+    window.print();
+  }
+
   return (
     <Button
       type="button"
       variant="primary"
       size="sm"
-      onClick={() => window.print()}
+      onClick={handlePrint}
       className="print:hidden"
     >
       <Download className="h-3.5 w-3.5" aria-hidden="true" />
