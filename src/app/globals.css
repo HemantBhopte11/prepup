@@ -74,3 +74,15 @@ h4,
 .shadow-card-hover {
   box-shadow: var(--shadow-card-hover);
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .shadow-card,
+  .shadow-card-hover {
+    box-shadow: none !important;
+  }
+}
