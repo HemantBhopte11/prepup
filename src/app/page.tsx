@@ -1,16 +1,18 @@
-import { ArchitectureSection } from "@/components/foundation/architecture-section";
-import { BrandHero } from "@/components/foundation/brand-hero";
-import { ComponentsShowcase } from "@/components/foundation/components-showcase";
-import { DesignTokensSection } from "@/components/foundation/design-tokens-section";
+import { BenefitsAndCta } from "@/components/home/benefits-and-cta";
+import { FaqSection } from "@/components/home/faq-section";
+import { HomeHero } from "@/components/home/home-hero";
+import { PapersAndAnalyticsPreview } from "@/components/home/papers-and-analytics-preview";
+import { WorkflowAndFeatures } from "@/components/home/workflow-and-features";
 import { SiteShell } from "@/components/layout/site-shell";
 
 export default function HomePage() {
   return (
     <SiteShell>
-      <BrandHero />
-      <DesignTokensSection />
-      <ComponentsShowcase />
-      <ArchitectureSection />
+      <HomeHero />
+      <WorkflowAndFeatures />
+      <PapersAndAnalyticsPreview />
+      <BenefitsAndCta />
+      <FaqSection />
     </SiteShell>
   );
 }
