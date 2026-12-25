@@ -15,6 +15,8 @@ import { FrequencyPill } from "@/components/academic/frequency-pill";
 import { PrintAnswerButton } from "@/components/academic/print-answer-button";
 import { PriorityBadge } from "@/components/academic/priority-badge";
 import { SiteShell } from "@/components/layout/site-shell";
+import { QuestionVisitTracker } from "@/components/student/activity-tracker";
+import { StudiedButton } from "@/components/student/studied-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,6 +53,7 @@ export default async function QuestionAnswerPage({
 
   return (
     <SiteShell>
+      <QuestionVisitTracker questionId={question.id} />
       <article className="py-8 sm:py-12 print:py-0">
         <Container size="narrow" className="space-y-8">
           {/* Breadcrumbs + Actions */}
@@ -90,9 +93,10 @@ export default async function QuestionAnswerPage({
               </span>
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <StudiedButton questionId={question.id} />
               <BookmarkButton questionId={question.id} />
-              <PrintAnswerButton />
+              <PrintAnswerButton questionId={question.id} />
             </div>
           </div>
 
