@@ -7,7 +7,7 @@ import { FOOTER_COLUMNS } from "@/config/navigation";
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-[#1E2B4D] bg-[#111B35] text-slate-300">
+    <footer className="relative border-t border-[#1E2B4D] bg-[#111B35] text-slate-300 print:hidden">
       {/* Subtle top indigo highlight line */}
       <div
         className="h-1 w-full bg-gradient-to-r from-[#4F46E5] via-[#818CF8] to-[#111B35]"
