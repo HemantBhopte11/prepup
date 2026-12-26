@@ -48,6 +48,7 @@ export default function AdminAnswersPage() {
   const [newRowCol1, setNewRowCol1] = useState("");
   const [newRowCol2, setNewRowCol2] = useState("");
   const [newRowCol3, setNewRowCol3] = useState("");
+  const [generating, setGenerating] = useState(false);
 
   const filteredAnswers = useMemo(
     () =>
@@ -68,6 +69,39 @@ export default function AdminAnswersPage() {
     const idx = ANSWER_WORKFLOW_STEPS.indexOf(cur);
     if (idx < 0 || idx >= ANSWER_WORKFLOW_STEPS.length - 1) return null;
     return ANSWER_WORKFLOW_STEPS[idx + 1];
+  }
+
+  async function handleGenerateAiAnswer() {
+    if (!activeAnswer || generating) return;
+    setGenerating(true);
+    try {
+      const res = await fetch("/api/ai/generate-answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          subjectCode: activeAnswer.subjectId.toUpperCase(),
+          question: activeAnswer.masterQuestion,
+          marks: 7,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as {
+          summary?: string;
+          body?: string;
+        };
+        updateManagedAnswer(activeAnswer.id, {
+          status: "AI Generated",
+          summary: data.summary || activeAnswer.summary,
+          body: data.body || activeAnswer.body,
+        });
+      } else {
+        generateAiAnswerForId(activeAnswer.id);
+      }
+    } catch {
+      generateAiAnswerForId(activeAnswer.id);
+    } finally {
+      setGenerating(false);
+    }
   }
 
   function handleAddReference() {
@@ -216,10 +250,11 @@ export default function AdminAnswersPage() {
                       type="button"
                       variant="secondary"
                       size="sm"
-                      onClick={() => generateAiAnswerForId(activeAnswer.id)}
+                      disabled={generating}
+                      onClick={handleGenerateAiAnswer}
                     >
                       <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      Generate AI Answer
+                      {generating ? "Generating..." : "Generate AI Answer"}
                     </Button>
 
                     {getNextStatus(activeAnswer.status) && (
