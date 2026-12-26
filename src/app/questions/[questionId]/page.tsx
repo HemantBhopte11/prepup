@@ -28,6 +28,7 @@ import {
   getQuestionsBySubject,
   getSubjectById,
 } from "@/data/catalog";
+import { findRelatedQuestions } from "@/lib/ai-intelligence";
 
 export function generateStaticParams() {
   return MASTER_QUESTIONS.map((q) => ({ questionId: q.id }));
@@ -50,6 +51,7 @@ export default async function QuestionAnswerPage({
     currentIdx >= 0 && currentIdx + 1 < subjectQuestions.length
       ? subjectQuestions[currentIdx + 1]
       : null;
+  const relatedQuestions = findRelatedQuestions(question.id, 3);
 
   return (
     <SiteShell>
@@ -251,6 +253,48 @@ export default async function QuestionAnswerPage({
               </div>
             </CardContent>
           </Card>
+
+          {/* Related Questions */}
+          {relatedQuestions.length > 0 && (
+            <Card className="print:hidden">
+              <CardHeader className="border-b border-[#F1F5F9]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <CardTitle className="text-base sm:text-lg">
+                    Related Master Questions
+                  </CardTitle>
+                  <Link
+                    href="/ai-assistant"
+                    className="text-xs font-semibold text-[#4F46E5] hover:underline"
+                  >
+                    Open AI Study Hub →
+                  </Link>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3 pt-4">
+                {relatedQuestions.map((rq) => (
+                  <Link
+                    key={rq.id}
+                    href={`/questions/${rq.id}`}
+                    className="flex flex-col justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 transition-colors hover:border-[#C7D2FE] hover:bg-white sm:flex-row sm:items-center"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <span className="font-mono text-[11px] font-semibold text-[#4F46E5]">
+                        {rq.topic} · {rq.marks} Marks
+                      </span>
+                      <p className="line-clamp-1 text-sm font-semibold text-[#111B35]">
+                        {rq.masterQuestion}
+                      </p>
+                    </div>
+                    <FrequencyPill
+                      compact
+                      appearedInPapers={rq.appearedInPapers}
+                      totalAvailablePapers={rq.totalAvailablePapers}
+                    />
+                  </Link>
+                ))}
+              </CardContent>
+            </Card>
+          )}
 
           {/* Bottom Navigation */}
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
