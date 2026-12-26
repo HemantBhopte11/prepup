@@ -19,10 +19,11 @@ export const ANNOUNCEMENT_CONFIG = {
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "Universities", href: "/universities" },
-  { label: "Academic Explorer", href: "/explore" },
+  { label: "Explorer", href: "/explore" },
   { label: "Subjects", href: "/subjects/cs-303-data-structures" },
   { label: "PYQ Archive", href: "/papers" },
-  { label: "Design System", href: "/design-system" },
+  { label: "Analytics", href: "/analytics" },
+  { label: "AI Hub", href: "/ai-assistant" },
 ] as const;
 
 export const FOOTER_COLUMNS: readonly FooterColumn[] = [
@@ -36,12 +37,12 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
     ],
   },
   {
-    heading: "Universities",
+    heading: "Intelligence",
     links: [
-      { label: "RGPV Bhopal", href: "/universities/rgpv" },
-      { label: "DAVV Indore (Expanding)", href: "/universities/davv" },
-      { label: "AKTU Lucknow (Expanding)", href: "/universities/aktu" },
-      { label: "VTU Belagavi (Expanding)", href: "/universities/vtu" },
+      { label: "Frequency Analytics", href: "/analytics" },
+      { label: "AI Study Hub", href: "/ai-assistant" },
+      { label: "Natural Search", href: "/ai-assistant" },
+      { label: "Global Search", href: "/search" },
     ],
   },
   {
@@ -59,14 +60,14 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Student Dashboard", href: "/dashboard" },
       { label: "My Bookmarks", href: "/dashboard/bookmarks" },
       { label: "My Notes", href: "/dashboard/notes" },
-      { label: "Global Search", href: "/search" },
+      { label: "Profile & Settings", href: "/dashboard/settings" },
     ],
   },
   {
     heading: "PrepUp Workspace",
     links: [
       { label: "Admin Console", href: "/admin" },
-      { label: "Sample Q&A + PDF Export", href: "/questions/q-cs303-avl-rotations" },
+      { label: "RGPV Bhopal Catalog", href: "/universities/rgpv" },
       { label: "Design System (Phase 1)", href: "/design-system" },
       { label: "FAQ", href: "/#faq" },
     ],
