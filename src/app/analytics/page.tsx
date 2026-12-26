@@ -14,6 +14,7 @@ import {
   ChapterFrequencyChart,
   type ChapterChartDatum,
 } from "@/components/academic/chapter-frequency-chart";
+import { YearDistributionRechart } from "@/components/analytics/year-distribution-rechart";
 import { PriorityBadge } from "@/components/academic/priority-badge";
 import { QuestionCard } from "@/components/academic/question-card";
 import { SiteShell } from "@/components/layout/site-shell";
@@ -104,11 +105,6 @@ export default function FrequencyAnalyticsPage() {
       return true;
     }).sort((a, b) => b.appearedInPapers - a.appearedInPapers);
   }, [scopeSubjectId, priorityFilter]);
-
-  const maxYearHits = Math.max(
-    1,
-    ...yearRows.map((y) => y.questionOccurrences)
-  );
 
   return (
     <SiteShell>
@@ -214,37 +210,14 @@ export default function FrequencyAnalyticsPage() {
               </CardHeader>
 
               <CardContent className="space-y-4 pt-5">
-                {yearRows.map((row) => {
-                  const pct = Math.max(
-                    8,
-                    Math.round((row.questionOccurrences / maxYearHits) * 100)
-                  );
-                  return (
-                    <div key={row.year} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-[#111B35]">
-                            {row.year}
-                          </span>
-                          <span className="text-[#64748B]">
-                            {row.sessions.length > 0
-                              ? row.sessions.join(", ")
-                              : "Indexed archive"}
-                          </span>
-                        </div>
-                        <span className="font-mono font-semibold text-[#4F46E5]">
-                          {row.questionOccurrences} hits · {row.highPriorityHits} high
-                        </span>
-                      </div>
-                      <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-                        <div
-                          className="h-full rounded-full bg-[#4F46E5]"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
+                <YearDistributionRechart data={yearRows} />
+                <div className="flex flex-wrap gap-2 border-t border-[#F1F5F9] pt-3">
+                  {yearRows.map((row) => (
+                    <Badge key={row.year} variant="outline" className="font-mono text-[11px]">
+                      {row.year}: {row.sessions.length > 0 ? row.sessions.join(", ") : "Archive"}
+                    </Badge>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           </div>
