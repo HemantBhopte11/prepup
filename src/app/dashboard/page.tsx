@@ -35,6 +35,7 @@ import {
   SUBJECTS,
   UNIVERSITIES,
 } from "@/data/catalog";
+import { getTopicCoverageGaps } from "@/lib/ai-intelligence";
 import { useStudentState } from "@/lib/student-store";
 
 export default function StudentDashboardPage() {
@@ -104,6 +105,14 @@ export default function StudentDashboardPage() {
         student.bookmarkedQuestionIds.includes(q.id)
       ),
     [student.bookmarkedQuestionIds]
+  );
+
+  const lowCoverageGaps = useMemo(
+    () =>
+      getTopicCoverageGaps(student.studiedQuestionIds)
+        .filter((g) => g.coveragePct < 100)
+        .slice(0, 3),
+    [student.studiedQuestionIds]
   );
 
   const liveQuickMatches = useMemo(() => {
@@ -424,6 +433,56 @@ export default function StudentDashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Low-Coverage AI Recommendations */}
+        {lowCoverageGaps.length > 0 && (
+          <Card className="border-[#C7D2FE] bg-[#EEF2FF]/35">
+            <CardHeader className="border-b border-[#E0E7FF]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Sparkles className="h-4 w-4 text-[#4F46E5]" aria-hidden="true" />
+                  Low-Coverage Topics Recommended Next
+                </CardTitle>
+                <div className="flex items-center gap-3 text-xs font-semibold">
+                  <Link href="/analytics" className="text-[#4F46E5] hover:underline">
+                    Frequency Analytics
+                  </Link>
+                  <Link href="/ai-assistant" className="text-[#4F46E5] hover:underline">
+                    Open AI Study Hub →
+                  </Link>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="grid gap-3 pt-4 md:grid-cols-3">
+              {lowCoverageGaps.map((gap) => (
+                <Link
+                  key={`${gap.subjectId}-${gap.topic}`}
+                  href={
+                    gap.recommendedQuestionId
+                      ? `/questions/${gap.recommendedQuestionId}`
+                      : `/subjects/${gap.subjectSlug}/chapters/${gap.chapterSlug}`
+                  }
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-3.5 transition-all hover:border-[#4F46E5]"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="navy" className="font-mono text-[10px]">
+                      {gap.subjectCode} · U{gap.chapterNumber}
+                    </Badge>
+                    <span className="font-mono text-[11px] font-semibold text-amber-700">
+                      {gap.coveragePct}% studied
+                    </span>
+                  </div>
+                  <p className="mt-2 line-clamp-1 font-display text-sm font-bold text-[#111B35]">
+                    {gap.topic}
+                  </p>
+                  <p className="mt-1 text-xs text-[#64748B]">
+                    {gap.historicalFreqPct}% historical paper frequency
+                  </p>
+                </Link>
+              ))}
+            </CardContent>
+          </Card>
+        )}
 
         {/* Bottom quick shortcuts */}
         <div className="grid gap-4 sm:grid-cols-3">
