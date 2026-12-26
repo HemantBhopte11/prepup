@@ -11,6 +11,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   RotateCcw,
+  ServerCog,
   ShieldCheck,
 } from "lucide-react";
 import { PrepUpLogo } from "@/components/brand/prepup-logo";
@@ -26,6 +27,7 @@ const ADMIN_NAV = [
   { label: "Paper Upload & OCR", href: "/admin/papers", icon: FileUp },
   { label: "AI Grouping & Review", href: "/admin/grouping", icon: GitMerge },
   { label: "Answer Workflow", href: "/admin/answers", icon: CheckSquare },
+  { label: "System & APIs", href: "/admin/system", icon: ServerCog },
 ] as const;
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
