@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { PYQ_PAPERS } from "@/data/catalog";
 import { enqueueBackgroundJob } from "@/lib/jobs/queue";
+import { assertAdminAccess, sanitizeSearchQuery } from "@/lib/security/rbac";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const subjectId = searchParams.get("subjectId") || undefined;
-  const year = searchParams.get("year") || undefined;
+  const subjectId = sanitizeSearchQuery(searchParams.get("subjectId"), 40) || undefined;
+  const year = sanitizeSearchQuery(searchParams.get("year"), 8) || undefined;
 
   const supabase = await createSupabaseServerClient();
   if (supabase) {
@@ -33,6 +34,14 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const access = await assertAdminAccess(request);
+  if (!access.allowed) {
+    return NextResponse.json(
+      { error: access.reason ?? "Forbidden" },
+      { status: access.status }
+    );
+  }
+
   const body = (await request.json().catch(() => ({}))) as {
     fileName?: string;
     universityId?: string;
@@ -44,22 +53,24 @@ export async function POST(request: Request) {
     storagePath?: string;
   };
 
-  if (!body.subjectId || !body.fileName) {
+  const fileName = sanitizeSearchQuery(body.fileName, 120);
+  const subjectId = sanitizeSearchQuery(body.subjectId, 40);
+
+  if (!subjectId || !fileName) {
     return NextResponse.json(
       { error: "fileName and subjectId are required." },
       { status: 400 }
     );
   }
 
-  // Enqueue non-blocking PyMuPDF / PaddleOCR extraction job
   const job = await enqueueBackgroundJob("pdf_extract", {
-    fileName: body.fileName,
-    universityId: body.universityId ?? "rgpv",
-    branchId: body.branchId ?? "cse",
-    semester: body.semester ?? 3,
-    subjectId: body.subjectId,
-    year: body.year ?? 2025,
-    session: body.session ?? "May/June",
+    fileName,
+    universityId: sanitizeSearchQuery(body.universityId, 30) || "rgpv",
+    branchId: sanitizeSearchQuery(body.branchId, 30) || "cse",
+    semester: Number(body.semester) || 3,
+    subjectId,
+    year: Number(body.year) || 2025,
+    session: body.session === "Nov/Dec" ? "Nov/Dec" : "May/June",
     storagePath: body.storagePath ?? null,
   });
 
