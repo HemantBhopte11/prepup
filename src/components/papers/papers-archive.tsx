@@ -22,6 +22,7 @@ export function PapersArchive() {
   const [semesterFilter, setSemesterFilter] = useState<string>("ALL");
   const [branchFilter, setBranchFilter] = useState<string>("ALL");
   const [subjectFilter, setSubjectFilter] = useState<string>("ALL");
+  const [sortBy, setSortBy] = useState<"newest" | "oldest" | "code">("newest");
   const [previewPaper, setPreviewPaper] = useState<PyqPaperItem | null>(null);
 
   const years = useMemo(
@@ -35,7 +36,7 @@ export function PapersArchive() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PYQ_PAPERS.filter((paper) => {
+    const list = PYQ_PAPERS.filter((paper) => {
       if (yearFilter !== "ALL" && String(paper.year) !== yearFilter) return false;
       if (semesterFilter !== "ALL" && String(paper.semester) !== semesterFilter)
         return false;
@@ -48,7 +49,13 @@ export function PapersArchive() {
         paper.examDateLabel.toLowerCase().includes(q)
       );
     });
-  }, [query, yearFilter, semesterFilter, branchFilter, subjectFilter]);
+
+    return list.slice().sort((a, b) => {
+      if (sortBy === "oldest") return a.year - b.year;
+      if (sortBy === "code") return a.subjectCode.localeCompare(b.subjectCode);
+      return b.year - a.year;
+    });
+  }, [query, yearFilter, semesterFilter, branchFilter, subjectFilter, sortBy]);
 
   function resetFilters() {
     setQuery("");
@@ -56,6 +63,7 @@ export function PapersArchive() {
     setSemesterFilter("ALL");
     setBranchFilter("ALL");
     setSubjectFilter("ALL");
+    setSortBy("newest");
   }
 
   return (
@@ -133,19 +141,33 @@ export function PapersArchive() {
               </select>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
               <span>
                 Showing <strong className="text-[#111B35]">{filtered.length}</strong>{" "}
                 of {PYQ_PAPERS.length} indexed papers
               </span>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline"
-              >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                Reset Filters
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <select
+                  aria-label="Sort papers"
+                  value={sortBy}
+                  onChange={(e) =>
+                    setSortBy(e.target.value as "newest" | "oldest" | "code")
+                  }
+                  className="h-8 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#111B35]"
+                >
+                  <option value="newest">Sort: Newest Year</option>
+                  <option value="oldest">Sort: Oldest Year</option>
+                  <option value="code">Sort: Subject Code (A–Z)</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline"
+                >
+                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  Reset Filters
+                </button>
+              </div>
             </div>
           </CardContent>
         </Card>
