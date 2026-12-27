@@ -117,7 +117,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </aside>
 
           {/* Content */}
-          <main className="min-w-0 lg:col-span-9">{children}</main>
+          <main id="main-content" className="min-w-0 lg:col-span-9">
+            {children}
+          </main>
         </div>
       </Container>
     </div>
