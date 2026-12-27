@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { searchQuestionsNaturalLanguage } from "@/lib/ai-intelligence";
 import { createQuestionEmbedding } from "@/lib/gemini/service";
+import { sanitizeSearchQuery } from "@/lib/security/rbac";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -10,9 +11,10 @@ export async function POST(request: Request) {
     limit?: number;
   };
 
-  const query = body.query?.trim() ?? "";
-  const subjectId = body.subjectId && body.subjectId !== "ALL" ? body.subjectId : undefined;
-  const limit = Math.min(20, Math.max(1, body.limit ?? 8));
+  const query = sanitizeSearchQuery(body.query, 240);
+  const rawSubject = sanitizeSearchQuery(body.subjectId, 40);
+  const subjectId = rawSubject && rawSubject !== "ALL" ? rawSubject : undefined;
+  const limit = Math.min(20, Math.max(1, Number(body.limit) || 8));
 
   const supabase = createSupabaseAdminClient();
   const embedding = query ? await createQuestionEmbedding(query, "RETRIEVAL_QUERY") : null;
