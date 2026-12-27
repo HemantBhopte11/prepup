@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { generateExamReadyAnswer } from "@/lib/gemini/service";
+import { assertAdminAccess, sanitizeSearchQuery } from "@/lib/security/rbac";
 
 export async function POST(request: Request) {
+  const access = await assertAdminAccess(request);
+  if (!access.allowed) {
+    return NextResponse.json(
+      { error: access.reason ?? "Forbidden" },
+      { status: access.status }
+    );
+  }
+
   const body = (await request.json().catch(() => ({}))) as {
     subjectCode?: string;
     subjectName?: string;
@@ -9,7 +18,8 @@ export async function POST(request: Request) {
     marks?: number;
   };
 
-  if (!body.question?.trim()) {
+  const question = sanitizeSearchQuery(body.question, 600);
+  if (!question) {
     return NextResponse.json(
       { error: "question text is required." },
       { status: 400 }
@@ -17,10 +27,11 @@ export async function POST(request: Request) {
   }
 
   const generated = await generateExamReadyAnswer({
-    subjectCode: body.subjectCode || "CS-303",
-    subjectName: body.subjectName || "Engineering Subject",
-    question: body.question.trim(),
-    marks: body.marks ?? 7,
+    subjectCode: sanitizeSearchQuery(body.subjectCode, 20) || "CS-303",
+    subjectName:
+      sanitizeSearchQuery(body.subjectName, 80) || "Engineering Subject",
+    question,
+    marks: Math.min(20, Math.max(1, Number(body.marks) || 7)),
   });
 
   return NextResponse.json(generated);
