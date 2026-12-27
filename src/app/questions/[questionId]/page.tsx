@@ -53,11 +53,41 @@ export default async function QuestionAnswerPage({
       : null;
   const relatedQuestions = findRelatedQuestions(question.id, 3);
 
+  const markdownContent = [
+    `# ${subject ? `${subject.code}: ${subject.name}` : "PrepUp"} — Exam-Ready Answer`,
+    `**Question (${question.marks} Marks):** ${question.masterQuestion}`,
+    `**Years Asked:** ${question.yearsAsked.join(", ")}`,
+    ``,
+    `## Executive Summary`,
+    question.answerSummary,
+    ``,
+    ...question.answerSections.flatMap((s) => [
+      `## ${s.heading}`,
+      s.body,
+      ...(s.bullets ? s.bullets.map((b) => `- ${b}`) : []),
+      ...(s.code ? ["```", s.code, "```"] : []),
+      ``,
+    ]),
+    `## Key Scoring Tips`,
+    ...question.keyTakeaways.map((t) => `- ${t}`),
+  ].join("\n");
+
   return (
     <SiteShell>
       <QuestionVisitTracker questionId={question.id} />
       <article className="py-8 sm:py-12 print:py-0">
         <Container size="narrow" className="space-y-8">
+          {/* Print-only header for exported PDFs */}
+          <div className="hidden border-b border-[#CBD5E1] pb-3 print:block">
+            <p className="font-display text-sm font-bold text-[#111B35]">
+              PrepUp — Study Smart. Score Better.
+            </p>
+            <p className="font-mono text-xs text-[#475569]">
+              {subject ? `${subject.code} (${subject.name})` : ""}
+              {chapter ? ` · Unit ${chapter.number}: ${chapter.title}` : ""}
+            </p>
+          </div>
+
           {/* Breadcrumbs + Actions */}
           <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
             <nav
@@ -98,7 +128,13 @@ export default async function QuestionAnswerPage({
             <div className="flex flex-wrap items-center gap-2">
               <StudiedButton questionId={question.id} />
               <BookmarkButton questionId={question.id} />
-              <PrintAnswerButton questionId={question.id} />
+              <PrintAnswerButton
+                questionId={question.id}
+                markdownExport={{
+                  filename: `${question.id}.md`,
+                  content: markdownContent,
+                }}
+              />
             </div>
           </div>
 
@@ -198,11 +234,13 @@ export default async function QuestionAnswerPage({
               </div>
 
               {question.diagram && (
-                <DiagramRenderer
-                  kind={question.diagram.kind}
-                  title={question.diagram.title}
-                  caption={question.diagram.caption}
-                />
+                <div className="print-avoid-break">
+                  <DiagramRenderer
+                    kind={question.diagram.kind}
+                    title={question.diagram.title}
+                    caption={question.diagram.caption}
+                  />
+                </div>
               )}
 
               <div className="space-y-6">
@@ -231,7 +269,7 @@ export default async function QuestionAnswerPage({
                       </ul>
                     )}
                     {section.code && (
-                      <pre className="overflow-x-auto rounded-xl border border-[#1E2B4D] bg-[#111B35] p-4 font-mono text-xs leading-relaxed text-slate-100">
+                      <pre className="print-avoid-break overflow-x-auto rounded-xl border border-[#1E2B4D] bg-[#111B35] p-4 font-mono text-xs leading-relaxed text-slate-100">
                         <code>{section.code}</code>
                       </pre>
                     )}
@@ -240,7 +278,7 @@ export default async function QuestionAnswerPage({
               </div>
 
               {/* Exam Scoring Takeaways */}
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
+              <div className="print-avoid-break rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5">
                 <h3 className="flex items-center gap-2 font-display text-sm font-bold text-emerald-900">
                   <Lightbulb className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                   Key Scoring Tips for Full Marks
