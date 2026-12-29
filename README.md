@@ -1,4 +1,4 @@
-# PrepUp — Study Smart. Score Better.
+# PrepUp — Study Smart.  Score Better.
 
 **PrepUp** is a production-ready university exam preparation SaaS platform built around verified previous-year question papers, semantic question grouping, historical paper frequency analytics, and exam-ready answers.
 
